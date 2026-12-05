@@ -87,6 +87,8 @@ namespace ElectronicsOnlineStore.ElectronicsOnlineStore.Common
         Task<bool> SaveAsync();
     }
 
+    
+
     public class MyProductListAsync<T> : ICrudServiceAsync<T> where T : Product 
     {
         private readonly object _lock = new object();
@@ -369,10 +371,14 @@ namespace ElectronicsOnlineStore.ElectronicsOnlineStore.Common
         //конструктор з параметрами
         public Customer(string name, string email)
         {
+            Id = Guid.NewGuid();
             Name = name;
             Email = email;
+
         }
         //властивості покупця
+
+        public Guid Id { get; set; }
         public string Name { get; set; }
         public string Email { get; set; }
         //метод для відображення інформації про покупця
